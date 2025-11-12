@@ -1,0 +1,83 @@
+﻿@model _24DH111170.Models.Product
+@{
+    ViewBag.Title = "Chi tiết sách";
+}
+
+<!-- BREAD START -->
+<section class="breadcrumb">
+    <ul class="breadcrumb__list container">
+        <li><a href="/" class="breadcrumb__link">Trang chủ</a></li>
+        <li><span class="breadcrumb__link">></span></li>
+        <li><a href="/Home/Books" class="breadcrumb__link">Sách</a></li>
+        <li><span class="breadcrumb__link">></span></li>
+        <li><span class="breadcrumb__link link__name">@Model.ProductName</span></li>
+    </ul>
+</section>
+<!-- BREAD END -->
+<!-- DETAILS START -->
+<section class="details">
+    <div class="details__container container">
+        <div class="details__content">
+            <div class="details__image">
+                <img src="~/Content/images/@Model.ProductImage" alt="@Model.ProductName" class="details__img">
+            </div>
+            <div class="details__group">
+                <div class="details__heading">
+                    <h3 class="details__author">-</h3>
+                    <span>-----</span>
+                    <h3 class="details__category">@Model.Category.CategoryName</h3>
+                </div>
+                <h2 class="details__name">@Model.ProductName</h2>
+
+                <div class="detail__price">
+                    <span class="price">@String.Format("{0:N0} ₫", Model.ProductPrice)</span>
+                    <span class="plus">+</span>
+                    <span class="ship">Miễn phí vận chuyển</span>
+                </div>
+
+                <p class="details__introduce">
+                    @Model.ProductDecription
+                </p>
+
+                <div class="details__actions">
+                    <input type="number" class="quantity" name="quantity" min="1" value="1">
+                    <button class="btn btn-md">Thêm vào giỏ hàng</button>
+                    <a href="/Home/Cart" class="btn btn-md">Mua ngay</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="details__description">
+            <h3 class="desc__title">Mô tả</h3>
+            <p class="desc__text">@Model.ProductDecription</p>
+        </div>
+
+        <div class="details__related">
+            <h1 class="relate__title">Sách tương tự</h1>
+            <div class="book__list">
+                @foreach (var item in ViewBag.RelatedProducts as List<_24DH111170.Models.Product>)
+                {
+                    <div class="book__item">
+                        <a href="@Url.Action("Details", "Home", new { id = item.ProductID })">
+                            <img src="~/Content/images/@item.ProductImage" alt="@item.ProductName" class="book__img">
+                        </a>
+                        <div class="book__heading">
+                            <span class="book__author">-</span>
+                            <span class="book__category">@item.Category.CategoryName</span>
+                        </div>
+                        <span class="book__name">@item.ProductName</span>
+                        <span class="book__price">@String.Format("{0:N0} ₫", item.ProductPrice)</span>
+                        <button class="book__add" aria-label="Add to cart">
+                            <i class="fas fa-cart-plus"></i>
+                        </button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+<!-- DETAILS END -->
+
+@section scripts {
+    <script type="module" src="~/Scripts/js/details.js"></script>
+}

@@ -1,0 +1,9 @@
+# Bỏ qua file config chứa connection string
+Web.config
+# Thư mục build / bin / obj
+bin/
+obj/
+# Thư mục tạm / cache
+*.user
+*.suo
+*.vs/

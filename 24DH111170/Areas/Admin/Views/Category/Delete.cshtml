@@ -1,0 +1,16 @@
+﻿@model _24DH111170.Models.Category
+@{
+    ViewBag.Title = "Xóa danh mục";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h3>Xóa danh mục</h3>
+<div class="alert alert-danger">
+    Bạn có chắc chắn muốn xóa danh mục: <strong>@Model.CategoryName</strong>?
+</div>
+
+@using (Html.BeginForm("Delete", "Category", new { id = Model.CategoryID }, FormMethod.Post))
+{
+    <button type="submit" class="btn btn-danger">Xóa</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Hủy</a>
+}

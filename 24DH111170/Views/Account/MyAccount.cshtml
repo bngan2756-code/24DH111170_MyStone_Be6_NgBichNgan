@@ -1,0 +1,221 @@
+﻿@{
+    ViewBag.Title = "Tài khoản";
+}
+
+<!-- BREAD START -->
+<section class="breadcrumb">
+    <ul class="breadcrumb__list container">
+        <li><a href="/" class="breadcrumb__link">Trang chủ</a></li>
+        <li><span class="breadcrumb__link">></span></li>
+        <li><a href="/Account/MyAccount" class="breadcrumb__link">Tài khoản</a></li>
+    </ul>
+</section>
+<!-- BREAD END -->
+<!-- ACCOUNT START -->
+<section class="account">
+    <div class="account__container container">
+        <div class="account__siderbar">
+            <span class="sidebar__item" data-target="#my-account">
+                <i class="fas fa-id-badge"></i>
+                Tài khoản
+            </span>
+            <span class="sidebar__item" data-target="#update-info">
+                <i class="fas fa-sync-alt"></i>
+                Cập nhật thông tin
+            </span>
+            <span class="sidebar__item" data-target="#order">
+                <i class="fas fa-shopping-cart"></i>
+                Đơn hàng
+            </span>
+            <span class="sidebar__item" data-target="#change-password">
+                <i class="fas fa-key"></i>
+                Đổi mật khẩu
+            </span>
+        </div>
+        <div class="account__main">
+            <div class="account__content active" id="my-account">
+                <div class="account__info">
+                    <div class="account__group">
+                        <span>Họ và tên: </span>
+                        <span class="account__name">Nguyễn Thị A</span>
+                    </div>
+                    <div class="account__group">
+                        <span>Ngày sinh: </span>
+                        <span class="account__address">01/1/2006</span>
+                    </div>
+                    <div class="account__group">
+                        <span>Address: </span>
+                        <span class="account__address">123, Quan 1, TP.HCM</span>
+                    </div>
+                    <div class="account__group">
+                        <span>Email: </span>
+                        <span class="account__email">nguyenthia@gmail.com</span>
+                    </div>
+                    <div class="account__group">
+                        <span>Số điện thoại: </span>
+                        <span class="account__phone">1234567890</span>
+                    </div>
+                </div>
+                <div class="account__avatar">
+                    <img src="/Content/images/avatar.png" alt="">
+                </div>
+            </div>
+            <div class="account__content " id="update-info">
+                <form class="form__update">
+                    <div class="update__account">
+                        <div class="update__info">
+                            <div class="form__group">
+                                <h3 class="form__title">Họ và tên <span>*</span></h3>
+                                <input type="text" placeholder="Họ và tên...">
+                            </div>
+                            <div class="form__group">
+                                <h3 class="form__title">Ngày sinh <span>*</span></h3>
+                                <input type="date" name="date of birth" required>
+                            </div>
+                            <div class="form__group">
+                                <h3 class="form__title">Địa chỉ <span>*</span></h3>
+                                <input type="text" name="house number" placeholder="Số nhà, tên đường..." required>
+                            </div>
+                            <div class="form__group">
+                                <h3 class="form__title">Xã/Phường <span>*</span></h3>
+                                <input type="text" name="Town or City" placeholder="Xã/Phường..." required>
+                            </div>
+                            <div class="form__group">
+                                <h3 class="form__title">Tỉnh <span>*</span></h3>
+                                <input type="text" name="Province" placeholder="Tỉnh..." required>
+                            </div>
+                            <div class="form__group">
+                                <h3 class="form__title">Email <span>*</span></h3>
+                                <input type="text" placeholder="Email...">
+                            </div>
+                            <div class="form__group">
+                                <h3 class="form__title">Số điện thoại <span>*</span></h3>
+                                <input type="text" placeholder="số điện thoại...">
+                            </div>
+                        </div>
+                        <div class="update__avatar">
+                            <h3 class="form__title">Ảnh đại diện</h3>
+                            <div class="avatar">
+                                <img src="/Content/images/avatar.png" alt="">
+                            </div>
+                            <div class="avatar__input">
+                                <div class="btn btn-md">
+                                    <i class="fas fa-upload"></i>
+                                    Tải ảnh lên
+                                </div>
+                                <input type="file">
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-lg">Lưu thay đổi</button>
+                </form>
+            </div>
+            <div class="account__content" id="order">
+                <table class="table__order">
+                    <thead>
+                        <tr>
+                            <th>Mã đơn #</th>
+                            <th>Ngày đặt hàng</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Tổng thanh toán</th>
+                            <th>Trạng thái</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>123456</td>
+                            <td>20/10/2025</td>
+                            <td>The Born of APLEX</td>
+                            <td>260.000 ₫</td>
+                            <td>
+                                <p class="pending">Đặt hàng thành công</p>
+                            </td>
+                            <td>
+                                <i class="fas fa-trash-alt order__trash"></i>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>123456</td>
+                            <td>20/10/2025</td>
+                            <td>The Born of APLEX</td>
+                            <td>260.000 ₫</td>
+                            <td>
+                                <p class="shipping">Đang giao hàng</p>
+                            </td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>123456</td>
+                            <td>20/10/2025</td>
+                            <td>The Born of APLEX</td>
+                            <td>260.000 ₫</td>
+                            <td>
+                                <p class="cancel">Đã hủy</p>
+                            </td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>123456</td>
+                            <td>20/10/2025</td>
+                            <td>The Born of APLEX</td>
+                            <td>260.000 ₫</td>
+                            <td>
+                                <p class="delivered"> Giao hàng thành công</p>
+                            </td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="pagination">
+                    <button class="pagination__item prev">Trước</button>
+                    <button class="pagination__item active">1</button>
+                    <button class="pagination__item">2</button>
+                    <button class="pagination__item">3</button>
+                    <button class="pagination__item">4</button>
+                    <button class="pagination__item">5</button>
+                    <button class="pagination__item">6</button>
+                    <button class="pagination__item next">Sau</button>
+                </div>
+            </div>
+            <div class="account__content" id="change-password">
+                <form action="" class="form__change-pass">
+                    <div class="form__group">
+                        <h3 class="form__title">Mật khẩu hiện tại <span>*</span></h3>
+                        <input type="password" placeholder="Mật khẩu hiện tại...">
+                    </div>
+                    <div class="form__group">
+                        <h3 class="form__title">Mật khẩu mới <span>*</span></h3>
+                        <input type="password" placeholder="Mật khẩu mới...">
+                    </div>
+                    <div class="form__group">
+                        <h3 class="form__title">Xác nhận mật khẩu <span>*</span></h3>
+                        <input type="password" placeholder="Xác nhận mật khẩu...">
+                    </div>
+                    <button type="submit" class="btn btn-lg">Đổi mật khẩu</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ACCOUNT END -->
+<!-- OVERLAY START -->
+<div class="overlay">
+    <div class="overlay__content">
+        <div class="overlay__delete">
+            <h1 class="overplay__title">Thông báo</h1>
+            <p class="overplay__desc">
+                Bạn có chắc muốn hủy đơn đặt hàng này?
+            </p>
+            <div class="actions">
+                <button class="no__action">Đóng</button>
+                <button class="sure__action">Hủy đơn</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- OVERLAY END -->
+
+@section scripts {
+    <script type="module" src="/Scripts/js/myaccount.js"></script>
+}

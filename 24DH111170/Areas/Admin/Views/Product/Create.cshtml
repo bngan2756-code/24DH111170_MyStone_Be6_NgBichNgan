@@ -1,0 +1,46 @@
+﻿@model _24DH111170.Models.Product
+@{
+    ViewBag.Title = "Thêm sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h3>@ViewBag.Title</h3>
+
+@using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.HiddenFor(m => m.ProductID)
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.ProductName, "Tên sản phẩm")
+        @Html.TextBoxFor(m => m.ProductName, new { @class = "form-control", placeholder = "Nhập tên sản phẩm" })
+        @Html.ValidationMessageFor(m => m.ProductName, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.CategoryID, "Danh mục")
+        @Html.DropDownListFor(m => m.CategoryID, (SelectList)ViewBag.CategoryID, "-- Chọn danh mục --", new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.ProductPrice, "Giá")
+        @Html.TextBoxFor(m => m.ProductPrice, new { @class = "form-control", placeholder = "Nhập giá", type = "number", step = "1", min = "0" })
+    </div>
+
+
+    <div class="form-group">
+        @Html.Label("Ảnh sản phẩm")
+        <input type="file" name="ProductImageFile" class="form-control" />
+        @if (!string.IsNullOrEmpty(Model.ProductImage))
+        {
+            <img src="~/Content/images/@Model.ProductImage" style="width:100px;height:100px;margin-top:5px;" />
+        }
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.ProductDecription, "Mô tả")
+        @Html.TextAreaFor(m => m.ProductDecription, new { @class = "form-control", rows = 5 })
+    </div>
+
+    <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Lưu</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Hủy</a>
+}

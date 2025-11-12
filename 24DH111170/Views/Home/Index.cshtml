@@ -1,0 +1,88 @@
+﻿@model IEnumerable<_24DH111170.Models.Product>
+
+@{
+    ViewBag.Title = "Trang chủ";
+    var newBook = ViewBag.NewProduct as _24DH111170.Models.Product;
+}
+
+<!-- NEWBOOK START -->
+@if (newBook != null)
+{
+    <section class="newbook">
+        <div class="newbook__container container">
+            <div class="newbook__description">
+                <div class="newbook__intro">
+                    <p class="newbook__title">Sách mới</p>
+                    <p class="newbook__name">@newBook.ProductName</p>
+                    <p class="newbook__desc">
+                        @newBook.ProductDecription
+                    </p>
+                </div>
+                <div class="newbook__action">
+                    <a href="@Url.Action("Details", "Home", new { id = newBook.ProductID })" class="btn btn-lg">Mua ngay</a>
+                    <a href="@Url.Action("Books", "Home")" class="btn btn-lg">Xem thêm</a>
+                </div>
+            </div>
+
+            <div class="newbook__image">
+                <img src="~/Content/images/@newBook.ProductImage" alt="@newBook.ProductName" class="newbook__img">
+            </div>
+        </div>
+    </section>
+}
+<!-- NEWBOOK END -->
+<!-- SELLING START -->
+<section class="selling">
+    <div class="selling__container container">
+        <div class="section__heading">
+            <h1 class="section__title">Sách được xem nhiều nhất</h1>
+            <p class="section__description">
+                Một câu chuyện hấp dẫn, nơi mỗi quyết định có thể thay đổi vận mệnh của cả vương quốc.
+            </p>
+        </div>
+
+        <div class="content__selling">
+            <div class="book__list">
+                @foreach (var book in Model)
+                {
+                    <div class="book__item">
+                        <a href="@Url.Action("Details", "Home", new { id = book.ProductID })">
+                            <img src="~/Content/images/@book.ProductImage" alt="@book.ProductName" class="book__img">
+                        </a>
+                        <div class="book__heading">
+                            <span class="book__author">Anna Banks</span>
+                            <span class="book__category">@book.Category.CategoryName</span>
+                        </div>
+                        <span class="book__name">@book.ProductName</span>
+                        <span class="book__price">@String.Format("{0:N0}", book.ProductPrice) ₫</span>
+                        <button class="book__add" aria-label="Add to cart">
+                            <i class="fas fa-cart-plus"></i>
+                        </button>
+                    </div>
+                }
+            </div>
+
+            <div class="selling__action">
+                <a href="@Url.Action("Books", "Home")" class="btn btn-lg">Xem thêm</a>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- SELLING END -->
+<!-- SUBSCRIBE START -->
+<section class="subscribe">
+    <div class="subscribe__container container">
+        <div class="section__heading">
+            <h1 class="section__title">Hãy là người đầu tiên nhận thông tin</h1>
+            <p class="section__description">
+                Vui lòng để lại email của bạn để nhận thông tin về các sản phẩm mới nhất.
+            </p>
+        </div>
+
+        <div class="subscribe__input">
+            <input type="email" placeholder="Email..." name="email sub" disabled>
+            <a href="#" class="btn btn-lg">Gửi</a>
+        </div>
+    </div>
+</section>
+<!-- SUBSCRIBE END -->

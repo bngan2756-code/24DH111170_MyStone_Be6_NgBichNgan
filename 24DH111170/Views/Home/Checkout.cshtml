@@ -1,0 +1,76 @@
+﻿@{
+    ViewBag.Title = "Thanh toán";
+}
+
+<!-- BREAD START -->
+<section class="breadcrumb">
+    <ul class="breadcrumb__list container">
+        <li><a href="/" class="breadcrumb__link">Trang chủ</a></li>
+        <li><span class="breadcrumb__link">></span></li>
+        <li><a href="/Home/Books" class="breadcrumb__link">Sách</a></li>
+        <li><span class="breadcrumb__link">></span></li>
+        <li><a href="/Home/Checkout" class="breadcrumb__link">Thanh toán</a></li>
+    </ul>
+</section>
+<!-- BREAD END -->
+<!-- CHECKOUT START -->
+<section class="checkout">
+    <div class="checkout__container container">
+        <div class="checkout__details">
+            <form class="checkout__form" autocomplete="on">
+                <h1 class="notes__title">Thông tin bổ sung</h1>
+                <p class="notes__desc">Ghi chú đơn hàng (không bắt buộc)</p>
+                <textarea rows="10" name="Notes message" class="notes__message"
+                          placeholder="Ghi chú về đơn hàng của bạn..."></textarea>
+            </form>
+        </div>
+        <div class="checkout__order">
+            <div class="order__content">
+                <div class="order__product">
+                    <h2 class="order__title">Đơn hàng của bạn</h2>
+                    <div class="order__item">
+                        <div class="order__info">
+                            <div class="product__info">
+                                <span class="product__name">The Born of APLEX</span>
+                                <span class="product__author">Anna Banks</span>
+                            </div>
+                            <span class="product__amount">x 1</span>
+                        </div>
+                        <p class="order__total">260.000 ₫</p>
+                    </div>
+                    <div class="order__item">
+                        <div class="order__info">
+                            <div class="product__info">
+                                <span class="product__name">The Throned Mirror</span>
+                                <span class="product__author">Anna Banks</span>
+                            </div>
+                            <span class="product__amount">x 1</span>
+                        </div>
+                        <p class="order__total">230.000 ₫</p>
+                    </div>
+                </div>
+                <div class="order__cart-total">
+                    <h2 class="order__title">Tổng đơn hàng</h2>
+                    <div class="order__group">
+                        <p>Tổng đơn hàng</p>
+                        <span class="subtotal">490.000 ₫</span>
+                    </div>
+                    <div class="order__group">
+                        <p>Phí vận chuyển</p>
+                        <span class="shipping">0 ₫</span>
+                    </div>
+                </div>
+                <div class="order__amount-payment">
+                    <h2 class="order__title">Tổng thanh toán</h2>
+                    <div class="amount__payment">490.000 ₫</div>
+                </div>
+            </div>
+            <a href="#" class="btn btn-lg">Đặt hàng</a>
+        </div>
+    </div>
+</section>
+<!-- CHECKOUT END -->
+
+@section scripts {
+    <script type="module" src="/Scripts/js/module-header.js"></script>
+}

@@ -1,0 +1,129 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title - Quản trị</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+    <link href="~/Content/css/admin.css" rel="stylesheet" />
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        .wrapper {
+            display: flex;
+            height: 100vh;
+        }
+
+        #sidebar {
+            min-width: 250px;
+            max-width: 250px;
+            background: #007bff;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #sidebar .sidebar-header {
+            padding: 20px;
+            background: #0056b3;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        #sidebar ul.components {
+            padding: 0;
+            list-style: none;
+            flex-grow: 1;
+        }
+
+        #sidebar ul li {
+            font-size: 16px;
+        }
+
+        #sidebar ul li a {
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            margin: 5px 10px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        #sidebar ul li a i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        #sidebar ul li a:hover {
+            background: #0056b3;
+            color: #fff;
+            transform: scale(1.03);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        #sidebar .sidebar-footer {
+            padding: 10px 20px;
+            background: #0056b3;
+            text-align: center;
+        }
+
+        #content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+
+        .admin-header {
+            background: #007bff;
+            color: #fff;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <nav id="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-user-shield"></i> Quản trị
+            </div>
+            <ul class="components">
+                <li><a href="@Url.Action("Index", "Home", new { area = "Admin" })"><i class="fas fa-tachometer-alt"></i> Trang chính</a></li>
+                <li><a href="@Url.Action("Index", "Product", new { area = "Admin" })"><i class="fas fa-box"></i> Sản phẩm</a></li>
+                <li><a href="@Url.Action("Index", "Category", new { area = "Admin" })"><i class="fas fa-list"></i> Danh mục</a></li>
+                <li><a href="@Url.Action("Index", "Order", new { area = "Admin" })"><i class="fas fa-shopping-cart"></i> Đơn hàng</a></li>
+                <li><a href="@Url.Action("Index", "User", new { area = "Admin" })"><i class="fas fa-users"></i> Người dùng</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="@Url.Action("Logout", "Account", new { area = "" })" style="color:#fff;"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+            </div>
+        </nav>
+
+        <div id="content">
+            <div class="admin-header">
+                <h2>@ViewBag.Title</h2>
+            </div>
+            <div class="container-fluid">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <script src="~/Scripts/jquery-3.6.0.min.js"></script>
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+</body>
+</html>

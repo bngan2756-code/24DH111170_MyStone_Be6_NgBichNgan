@@ -1,0 +1,43 @@
+﻿@model _24DH111170.Models.Product
+@{
+    ViewBag.Title = "Xóa sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h3>@ViewBag.Title</h3>
+
+<div class="alert alert-danger">
+    <strong>Cảnh báo!</strong> Bạn có chắc chắn muốn xóa sản phẩm này không?
+</div>
+
+<div class="card mb-3" style="max-width: 540px;">
+    <div class="row g-0">
+        <div class="col-md-4">
+            @if (!string.IsNullOrEmpty(Model.ProductImage))
+            {
+                <img src="~/Content/images/@Model.ProductImage" class="img-fluid rounded-start" />
+            }
+            else
+            {
+                <img src="~/Content/images/no-image.png" class="img-fluid rounded-start" />
+            }
+        </div>
+        <div class="col-md-8">
+            <div class="card-body">
+                <h5 class="card-title">@Model.ProductName</h5>
+                <p class="card-text"><strong>Danh mục:</strong> @Model.Category.CategoryName</p>
+                <p class="card-text"><strong>Giá:</strong> @Model.ProductPrice.ToString("C")</p>
+                <p class="card-text"><strong>Mô tả:</strong> @Model.ProductDecription</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@using (Html.BeginForm("DeleteConfirmed", "Product", FormMethod.Post))
+{
+    @Html.Hidden("ProductID", Model.ProductID)
+    <button type="submit" class="btn btn-danger">
+        <i class="fas fa-trash-alt"></i> Xóa
+    </button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Hủy</a>
+}

@@ -1,0 +1,66 @@
+﻿@model PagedList.IPagedList<_24DH111170.Models.Category>
+@using PagedList.Mvc;
+@{
+    ViewBag.Title = "Danh mục";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <h3>Danh mục</h3>
+    <a class="btn btn-primary" href="@Url.Action("Create")"><i class="fas fa-plus"></i> Thêm mới</a>
+</div>
+
+<form method="get" class="form-inline mb-3">
+    <div class="input-group">
+        <input type="text" name="searchString" class="form-control" placeholder="Tìm theo tên danh mục..." value="@Request.QueryString["searchString"]" />
+        <span class="input-group-btn">
+            <button class="btn btn-secondary" type="submit"><i class="fas fa-search"></i> Tìm</button>
+        </span>
+    </div>
+</form>
+
+<table class="table table-striped table-bordered table-hover">
+    <thead class="table-primary">
+        <tr>
+            <th>#</th>
+            <th>Tên danh mục</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.CategoryID</td>
+                <td>@item.CategoryName</td>
+                <td>
+                    <a class="btn btn-sm btn-warning" href="@Url.Action("Edit", new { id = item.CategoryID })"><i class="fas fa-edit"></i> Sửa</a>
+                    <a class="btn btn-sm btn-danger" href="@Url.Action("Delete", new { id = item.CategoryID })"><i class="fas fa-trash-alt"></i> Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="d-flex justify-content-center">
+    @Html.PagedListPager(Model, page => Url.Action("Index", new { page, searchString = Request.QueryString["searchString"] }),
+    new PagedListRenderOptions
+    {
+        DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+        DisplayLinkToNextPage = PagedListDisplayMode.Always,
+        DisplayLinkToFirstPage = PagedListDisplayMode.Never, 
+        DisplayLinkToLastPage = PagedListDisplayMode.Never,
+        MaximumPageNumbersToDisplay = 5,
+        LinkToPreviousPageFormat = "Trước",
+        LinkToNextPageFormat = "Sau",
+        UlElementClasses = new[] { "pagination justify-content-center" },
+        LiElementClasses = new[] { "page-item" },
+        FunctionToTransformEachPageLink = (liTag, aTag) =>
+        {
+                aTag.AddCssClass("btn btn-primary text-white mx-1");
+            return aTag;
+        }
+    })
+
+
+</div>

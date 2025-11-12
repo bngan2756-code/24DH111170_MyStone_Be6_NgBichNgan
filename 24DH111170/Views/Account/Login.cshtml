@@ -1,0 +1,127 @@
+﻿@{
+    Layout = null;
+    ViewBag.Title = "Đăng nhập - Đăng ký";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - Đăng ký - Quản lí Book Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/Content/css/style.css">
+</head>
+<body>
+    <!-- LOGIN SIGNUP START -->
+    <section class="login-signup">
+        <div class="login-signup__container container">
+            <div class="login">
+                <form action="" class="login__form">
+                    <div class="logo">
+                        <a href="/">
+                            <img src="/Content/images/logo.png" alt="logo">
+                        </a>
+                    </div>
+                    <h1 class="form__heading">Đăng nhập</h1>
+                    <div class="input__group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" placeholder="Tài khoản..." required>
+                    </div>
+                    <div class="input__group">
+                        <i class="fas fa-key"></i>
+                        <input type="password" placeholder="Mật khẩu..." required>
+                    </div>
+                    <a href="/Account/ForgotPassword" class="forgot__pass">Quên mật khẩu?</a>
+                    <button type="submit" class="btn btn-lg">ĐĂNG NHẬP</button>
+
+                    <div class="form__box">
+                        <p>Bạn chưa có tài khoản?</p>
+                        <span class="change__form">Đăng ký ngay</span>
+                    </div>
+                    <p class="social__text">Hoặc <span>Đăng nhập</span> với tài khoản khác</p>
+                    <div class="social__list">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-google"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </form>
+            </div>
+            <div class="sigup">
+                <form action="" class="signup__form active">
+                    <h1 class="form__heading">Tạo tài khoản</h1>
+                    <div class="input__group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" placeholder="Tài khoản..." required>
+                    </div>
+                    <div class="input__group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" placeholder="Email..." required>
+                    </div>
+                    <div class="input__group">
+                        <i class="fas fa-key"></i>
+                        <input type="password" placeholder="Mật khẩu..." required>
+                    </div>
+                    <div class="input__group">
+                        <i class="fas fa-shield-alt"></i>
+                        <input type="password" placeholder="Xác nhận mật khẩu..." required>
+                    </div>
+                    <button type="submit" class="btn btn-lg">ĐĂNG KÝ</button>
+                    <div class="form__box">
+                        <p>Bạn đã có tài khoản?</p>
+                        <span class="change__form">Đăng nhập ngay</span>
+                    </div>
+                    <p class="social__text">Hoặc <span>Đăng nhập</span> với tài khoản khác</p>
+                    <div class="social__list">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-google"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </form>
+                <form action="" class="verify-code__form">
+                    <h1 class="form__heading">Nhập mã xác nhận</h1>
+                    <div class="form__group">
+                        <h2 class="form__title">Vui lòng nhập mã xác nhận gửi về email <span>*</span></h2>
+                        <div class="code__input">
+                            <input type="number" required>
+                            <input type="number" required disabled>
+                            <input type="number" required disabled>
+                            <input type="number" required disabled>
+                            <input type="number" required disabled>
+                            <input type="number" required disabled>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-md">Xác nhận</button>
+                </form>
+            </div>
+
+            <div class="caption__form">
+                <div class="cap__login">
+                    <h2>Chào mừng đến với cửa hàng sách ABC</h2>
+                    <p>
+                        Nơi bạn có thể đắm mình vào nhiều câu chuyện thú vị thuộc nhiều thể loại sách khác nhau
+                    </p>
+                    <button class="change__form">Đăng ký</button>
+                    <div class="caption__image">
+                        <img src="/Content/images/login.png" alt="">
+                    </div>
+                </div>
+                <div class="cap__signup">
+                    <h2>Chào mừng đến với cửa hàng sách ABC</h2>
+                    <p>
+                        Nơi bạn có thể đắm mình vào nhiều câu chuyện thú vị thuộc nhiều thể loại sách khác nhau
+                    </p>
+                    <button class="change__form">Đăng nhập</button>
+                    <div class="caption__image">
+                        <img src="/Content/images/signup.png" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- LOGIN SIGNUP END -->
+
+    <script type="module" src="/Scripts/js/login.js"></script>
+</body>
+</html>

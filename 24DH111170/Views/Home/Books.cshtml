@@ -1,0 +1,100 @@
+﻿@model List<_24DH111170.Models.Product>
+@{
+    ViewBag.Title = "Sách";
+}
+
+<!-- BREAD START -->
+<section class="breadcrumb">
+    <ul class="breadcrumb__list container">
+        <li><a href="/" class="breadcrumb__link">Trang chủ</a></li>
+        <li><span class="breadcrumb__link">></span></li>
+        <li><a href="/Home/Books" class="breadcrumb__link">Sách</a></li>
+    </ul>
+</section>
+<!-- BREAD END -->
+<!-- BOOK HEADING START -->
+<section class="shop-book__heading">
+    <h1 class="section__title">THÔNG TIN SÁCH</h1>
+</section>
+<!-- BOOK HEADING END -->
+<!-- SHOP BOOKS START -->
+<section class="books">
+    <div class="books__container container">
+        <div class="books__filter">
+            <div class="filter__search">
+                <h2 class="filter__title">Tìm sách</h2>
+                <input type="text" class="search__input" placeholder="Nhập tên sách" name="Search input" id="searchInput" value="@ViewBag.Search">
+            </div>
+            <div class="filter__price">
+                <h2 class="filter__title">Lọc theo giá</h2>
+                <div class="filter__progress">
+                    <div class="progress__value"></div>
+                </div>
+                <div class="filter__range">
+                    <input type="range"
+                           name="filter by price"
+                           class="slider__price-min"
+                           min="0"
+                           max="5000000"
+                           step="50000"
+                           value="@(ViewBag.MinPrice ?? 0)"
+                           id="priceMin">
+                    <input type="range"
+                           name="filter by price"
+                           class="slider__price-max"
+                           min="0"
+                           max="5000000"
+                           step="50000"
+                           value="@(ViewBag.MaxPrice ?? 5000000)"
+                           id="priceMax">
+                </div>
+                <div class="filter-price__box">
+                    <span class="min__price">@String.Format("{0:N0}", ViewBag.MinPrice ?? 0) ₫</span>
+                    <span>đến</span>
+                    <span class="max__price">@String.Format("{0:N0}", ViewBag.MaxPrice ?? 5000000) ₫</span>
+                </div>
+            </div>
+            <div class="filter__category">
+                <h2 class="filter__title">Lọc theo loại</h2>
+                <div class="filter__catergory-box" id="categoryFilter">
+                    @foreach (var category in ViewBag.Categories)
+                    {
+                        <label>
+                            <input type="checkbox" name="check category" class="category__input" value="@category.CategoryID"
+                                   @(ViewBag.CurrentCategory == category.CategoryID ? "checked" : "")>
+                            <span class="check__category"></span>
+                            @category.CategoryName
+                        </label>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="books__shop">
+            <div class="filter__sort">
+                <div class="select__box">
+                    <span class="select__sort" id="selectedSort">
+                        @(ViewBag.CurrentSort == "PriceDesc" ? "Giá giảm dần" :
+                  ViewBag.CurrentSort == "PriceAsc" ? "Giá tăng dần" : "Mặc định")
+                    </span>
+                    <div class="icon__down">
+                        <i class="fas fa-caret-down"></i>
+                    </div>
+                </div>
+                <div class="option__select">
+                    <span class="option__item" data-sort="">Mặc định</span>
+                    <span class="option__item" data-sort="PriceDesc">Giá giảm dần</span>
+                    <span class="option__item" data-sort="PriceAsc">Giá tăng dần</span>
+                </div>
+            </div>
+            <div id="booksContent">
+                @Html.Partial("_BooksListPartial", Model)
+            </div>
+        </div>
+    </div>
+</section>
+<!-- SHOP BOOKS END -->
+
+@section scripts {
+    <script type="module" src="/Scripts/js/books.js"></script>
+}

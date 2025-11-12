@@ -1,0 +1,27 @@
+﻿.pagination li a, .pagination li span {
+    background-color: #0d6efd;
+    color: #fff;
+    border: 1px solid #0d6efd;
+    border-radius: 0;
+    padding: 6px 12px;
+    margin: 0 2px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.pagination li.active span {
+    background-color: #0b5ed7;
+    color: #fff;
+    border-color: #0b5ed7;
+}
+
+.pagination li a:hover {
+    background-color: #0b5ed7;
+    border-color: #0b5ed7;
+    color: #fff;
+}
+
+.pagination li.previous a,
+.pagination li.next a {
+    font-weight: bold;
+}

@@ -1,0 +1,48 @@
+﻿@model List<_24DH111170.Models.Product>
+
+<div class="book__list">
+    @if (Model != null && Model.Any())
+    {
+        foreach (var item in Model)
+        {
+            <div class="book__item">
+                <a href="@Url.Action("Details", "Home", new { id = item.ProductID })">
+                    <img src="~/Content/images/@item.ProductImage" alt="@item.ProductName" class="book__img">
+                </a>
+                <div class="book__heading">
+                    <span class="book__author">-</span>
+                    <span class="book__category">@item.Category.CategoryName</span>
+                </div>
+                <span class="book__name">@item.ProductName</span>
+                <span class="book__price">@String.Format("{0:N0} ₫", item.ProductPrice)</span>
+                <button class="book__add" aria-label="Add to cart">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="no-products">
+            <p>Không tìm thấy sản phẩm nào phù hợp với bộ lọc của bạn.</p>
+        </div>
+    }
+</div>
+
+@if (Model != null && Model.Any() && ViewBag.TotalPages > 1)
+{
+    <div class="pagination">
+        @if (ViewBag.CurrentPage > 1)
+        {
+            <button class="pagination__item prev" data-page="@(ViewBag.CurrentPage - 1)">Trước</button>
+        }
+        @for (int i = 1; i <= ViewBag.TotalPages; i++)
+        {
+            <button class="pagination__item @(i == ViewBag.CurrentPage ? "active" : "")" data-page="@i">@i</button>
+        }
+        @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+        {
+            <button class="pagination__item next" data-page="@(ViewBag.CurrentPage + 1)">Sau</button>
+        }
+    </div>
+}
