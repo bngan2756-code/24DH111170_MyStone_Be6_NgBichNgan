@@ -212,20 +212,53 @@ function initBookActions() {
     btnAddItem.forEach((item) => {
         const newItem = item.cloneNode(true);
         item.parentNode.replaceChild(newItem, item);
+    });
 
-        newItem.addEventListener('click', (e) => {
+    const newBtnAddItem = document.querySelectorAll('.book__item .book__add');
+
+    newBtnAddItem.forEach((item) => {
+        item.addEventListener('click', async (e) => {
             e.preventDefault();
             e.stopPropagation();
 
-            const bookItem = newItem.closest('.book__item');
+            const bookItem = item.closest('.book__item');
             const bookName = bookItem.querySelector('.book__name').textContent;
+            const productLink = bookItem.querySelector('a').href;
+            const productId = productLink.split('/').pop();
 
-            ToastMessage(TYPE_SUCCESS, 'Thông báo', `Đã thêm "${bookName}" vào giỏ hàng!`, 4);
+            if (!productId || isNaN(productId)) {
+                console.error('Invalid product ID:', productId);
+                ToastMessage(TYPE_ERROR, 'Lỗi', 'Không thể thêm vào giỏ hàng', 4);
+                return;
+            }
 
-            const cartCount = document.querySelector('.cart-count');
-            if (cartCount) {
-                let count = parseInt(cartCount.textContent) || 0;
-                cartCount.textContent = count + 1;
+            try {
+                const response = await fetch('/Home/AddToCart', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        productId: parseInt(productId),
+                        quantity: 1
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    ToastMessage(TYPE_SUCCESS, 'Thông báo', `Đã thêm "${bookName}" vào giỏ hàng!`, 4);
+
+                    const cartCount = document.querySelector('.cart-count');
+                    if (cartCount) {
+                        cartCount.textContent = result.cartCount;
+                    }
+                } else {
+                    ToastMessage(TYPE_ERROR, 'Lỗi', result.message, 4);
+                }
+            } catch (error) {
+                console.error('Error adding to cart:', error);
+                ToastMessage(TYPE_ERROR, 'Lỗi', 'Không thể thêm vào giỏ hàng', 4);
             }
         });
     });

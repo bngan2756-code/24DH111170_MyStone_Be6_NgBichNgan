@@ -1,4 +1,5 @@
-﻿@{
+﻿@model List<_24DH111170.Models.CartItem>
+@{
     ViewBag.Title = "Giỏ hàng";
 }
 
@@ -18,77 +19,77 @@
     <div class="shopping-cart__container container">
         <h1 class="section__title">Giỏ hàng</h1>
 
-        <table class="table__cart">
-            <thead>
-                <tr>
-                    <th>Sản phẩm</th>
-                    <th>Số lượng</th>
-                    <th>Đơn giá</th>
-                    <th>Phí vận chuyển</th>
-                    <th>Tổng thành tiền</th>
-                    <th>Hành động</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>
-                        <img src="/Content/images/theBornOfAplex.jpg" class="product__img">
-                        <div class="product__info">
-                            <span class="product__name">The Born of APLEX</span>
-                            <span class="product__author">Anna Banks</span>
-                        </div>
-                    </td>
-                    <td>
-                        <input type="number" name="product quantity" min="1" value="1" class="product__quantity">
-                    </td>
-                    <td>260.000 ₫</td>
-                    <td>0 ₫</td>
-                    <td>260.000 ₫</td>
-                    <td>
-                        <i class="fas fa-trash-alt product__trash"></i>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <img src="/Content/images/thronedMirror.jpg" class="product__img">
-                        <div class="product__info">
-                            <span class="product__name">The Throned Mirror</span>
-                            <span class="product__author">Anna Banks</span>
-                        </div>
-                    </td>
-                    <td>
-                        <input type="number" name="product quantity" min="1" value="1" class="product__quantity">
-                    </td>
-                    <td>230.000 ₫</td>
-                    <td>0 ₫</td>
-                    <td>230.000 ₫</td>
-                    <td>
-                        <i class="fas fa-trash-alt product__trash"></i>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+        @if (Model != null && Model.Any())
+        {
+            <table class="table__cart">
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th>Số lượng</th>
+                        <th>Đơn giá</th>
+                        <th>Phí vận chuyển</th>
+                        <th>Tổng thành tiền</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr data-productid="@item.ProductID">
+                            <td>
+                                <img src="~/Content/images/@item.ProductImage" class="product__img">
+                                <div class="product__info">
+                                    <span class="product__name">@item.ProductName</span>
+                                    <span class="product__author">@item.CategoryName</span>
+                                </div>
+                            </td>
+                            <td>
+                                <input type="number" name="product quantity" min="1" value="@item.Quantity"
+                                       class="product__quantity" data-productid="@item.ProductID">
+                            </td>
+                            <td>@String.Format("{0:N0} ₫", item.Price)</td>
+                            <td>0 ₫</td>
+                            <td class="item-total">@String.Format("{0:N0} ₫", item.Total)</td>
+                            <td>
+                                <i class="fas fa-trash-alt product__trash" data-productid="@item.ProductID"></i>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
 
-        <div class="cart__bill">
-            <div class="cart__totals">
-                <h3 class="cart__totals-title">Tổng thanh toán</h3>
-                <div class="total__group">
-                    <p>Tổng sản phẩm</p>
-                    <span class="product__total">490.000 ₫</span>
+            <div class="cart__bill">
+                <div class="cart__totals">
+                    <h3 class="cart__totals-title">Tổng thanh toán</h3>
+                    <div class="total__group">
+                        <p>Tổng sản phẩm</p>
+                        <span class="product__total">@String.Format("{0:N0} ₫", Model.Sum(item => item.Total))</span>
+                    </div>
+                    <div class="total__group">
+                        <p>Phí vận chuyển</p>
+                        <span class="shipping">0 ₫</span>
+                    </div>
+                    <div class="total__group">
+                        <p>Tổng thành tiền</p>
+                        <span class="totals">@String.Format("{0:N0} ₫", Model.Sum(item => item.Total))</span>
+                    </div>
                 </div>
-                <div class="total__group">
-                    <p>Phí vận chuyển</p>
-                    <span class="shipping">0 ₫</span>
-                </div>
-                <div class="total__group">
-                    <p>Tổng thành tiền</p>
-                    <span class="totals">490.000 ₫</span>
+                <div class="bill__action">
+                    <a href="/Home/Checkout" class="btn btn-lg">Đặt hàng</a>
                 </div>
             </div>
-            <div class="bill__action">
-                <a href="/Home/Checkout" class="btn btn-lg">Đặt hàng</a>
+        }
+        else
+        {
+            <div class="empty-cart">
+                <div class="empty-cart__icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h2>Giỏ hàng trống</h2>
+                <p>Bạn chưa có sản phẩm nào trong giỏ hàng</p>
+                <!-- ĐÃ XÓA NÚT "MUA SẮM NGAY" -->
             </div>
-        </div>
+        }
     </div>
 </section>
 <!-- SHOPPING CART END -->

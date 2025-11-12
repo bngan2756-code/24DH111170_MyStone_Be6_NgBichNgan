@@ -2,6 +2,7 @@
 using _24DH111170.Models;
 using System.Linq;
 using System;
+using System.Collections.Generic;
 
 public class HomeController : Controller
 {
@@ -114,9 +115,139 @@ public class HomeController : Controller
         return View(product);
     }
 
+    [HttpPost]
+    public ActionResult AddToCart(int productId, int quantity = 1)
+    {
+        try
+        {
+            var product = db.Products
+                .Include("Category")
+                .FirstOrDefault(p => p.ProductID == productId);
+
+            if (product == null)
+            {
+                return Json(new { success = false, message = "Sản phẩm không tồn tại" });
+            }
+
+            var cart = Session["Cart"] as List<CartItem> ?? new List<CartItem>();
+
+            var existingItem = cart.FirstOrDefault(item => item.ProductID == productId);
+            if (existingItem != null)
+            {
+                existingItem.Quantity += quantity;
+            }
+            else
+            {
+                cart.Add(new CartItem
+                {
+                    ProductID = product.ProductID,
+                    ProductName = product.ProductName,
+                    ProductImage = product.ProductImage,
+                    CategoryName = product.Category?.CategoryName ?? "-",
+                    Price = product.ProductPrice,
+                    Quantity = quantity
+                });
+            }
+
+            Session["Cart"] = cart;
+
+            return Json(new
+            {
+                success = true,
+                message = "Đã thêm vào giỏ hàng",
+                cartCount = cart.Sum(item => item.Quantity)
+            });
+        }
+        catch (Exception ex)
+        {
+            return Json(new { success = false, message = "Lỗi: " + ex.Message });
+        }
+    }
+
     public ActionResult Cart()
     {
-        return View();
+        var cart = Session["Cart"] as List<CartItem> ?? new List<CartItem>();
+        return View(cart);
+    }
+
+    [HttpPost]
+    public ActionResult UpdateCart(int productId, int quantity)
+    {
+        try
+        {
+            var cart = Session["Cart"] as List<CartItem>;
+            if (cart == null)
+                return Json(new { success = false, message = "Giỏ hàng trống" });
+
+            var item = cart.FirstOrDefault(x => x.ProductID == productId);
+            if (item != null)
+            {
+                if (quantity <= 0)
+                {
+                    cart.Remove(item);
+                }
+                else
+                {
+                    item.Quantity = quantity;
+                }
+
+                Session["Cart"] = cart;
+                return Json(new
+                {
+                    success = true,
+                    cartCount = cart.Sum(i => i.Quantity),
+                    total = cart.Sum(i => i.Total)
+                });
+            }
+
+            return Json(new { success = false, message = "Sản phẩm không tồn tại trong giỏ hàng" });
+        }
+        catch (Exception ex)
+        {
+            return Json(new { success = false, message = "Lỗi: " + ex.Message });
+        }
+    }
+
+    [HttpPost]
+    public ActionResult RemoveFromCart(int productId)
+    {
+        try
+        {
+            var cart = Session["Cart"] as List<CartItem>;
+            if (cart == null)
+                return Json(new { success = false, message = "Giỏ hàng trống" });
+
+            var item = cart.FirstOrDefault(x => x.ProductID == productId);
+            if (item != null)
+            {
+                cart.Remove(item);
+                Session["Cart"] = cart;
+
+                return Json(new
+                {
+                    success = true,
+                    message = "Đã xóa sản phẩm",
+                    cartCount = cart.Sum(i => i.Quantity),
+                    total = cart.Sum(i => i.Total)
+                });
+            }
+
+            return Json(new { success = false, message = "Sản phẩm không tồn tại trong giỏ hàng" });
+        }
+        catch (Exception ex)
+        {
+            return Json(new { success = false, message = "Lỗi: " + ex.Message });
+        }
+    }
+
+    public ActionResult GetCartInfo()
+    {
+        var cart = Session["Cart"] as List<CartItem> ?? new List<CartItem>();
+        return Json(new
+        {
+            cartCount = cart.Sum(i => i.Quantity),
+            total = cart.Sum(i => i.Total)
+        }, JsonRequestBehavior.AllowGet);
     }
 
     public ActionResult Checkout()
